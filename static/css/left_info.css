@@ -1,0 +1,212 @@
+.left-info {
+    margin-top: auto;
+    padding: 15px 0;
+    border-top: 1px solid var(--border-color);
+    font-size: 12px;
+    color: var(--inactive-color);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* 添加波浪圆形联系按钮 */
+  .contact-wave-container {
+    position: absolute;
+    width: 120px;
+    height: 120px;
+    bottom: 100px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    overflow: hidden;
+    filter: drop-shadow(0px 5px 15px rgba(10, 38, 255, 0.3));
+    cursor: pointer;
+    z-index: 5;
+  }
+  
+  .contact-wave-container a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    text-decoration: none;
+    z-index: 10;
+    position: relative;
+  }
+  
+  .contact-wave-container .wave-text {
+    font-weight: 600;
+    font-size: 16px;
+    color: var(--theme-color);
+    background: linear-gradient(90deg, var(--theme-color), #0a26ff, var(--theme-color));
+    background-size: 200% 100%;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: flow 4s linear infinite;
+    z-index: 5;
+  }
+  
+  .wave-box {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-color: var(--theme-bg-color);
+    opacity: 0.8;
+  }
+  
+  .wave-box:nth-of-type(1) {
+    height: 35%;
+    opacity: 0.6;
+  }
+  
+  .wave-box:nth-of-type(2) {
+    height: 67%;
+    opacity: 0.5;
+  }
+  
+  .wave-box:nth-of-type(3) {
+    height: 93%;
+    opacity: 0.4;
+  }
+  
+  .wave {
+    /* 创建两个径向渐变蒙版，模拟波浪的上下部分 */
+    -webkit-mask: radial-gradient(46.6px at 50% calc(100% - (27px + 38px)),
+        #fff 99%, #ffffff00 101%), radial-gradient(46.6px at 50% calc(100% + 38px),
+        #ffffff00 99%, #fff 101%) repeat-x;
+    /* 设置蒙版的大小，使波浪在水平上重复 */
+    -webkit-mask-size: calc(4*27px) 100%;
+    /* 设置蒙版的初始位置，调整波浪的位置 */
+    -webkit-mask-position: calc(50% - 2*27px) 0, 50% calc(100% - 27px);
+    animation: waveAnimation 5s linear infinite;
+  }
+  
+  @keyframes waveAnimation {
+    100% {
+      /* 设置动画结束时的蒙版位置，使波浪看起来在移动 */
+      -webkit-mask-position: calc(50% - 6*27px) 0, calc(50% - 4*27px) calc(200% - 27px);
+    }
+  }
+  
+  .left-info::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #32967048, #0a26ff, #32967048);
+    background-size: 200% 100%;
+    animation: flow 4s linear infinite;
+  }
+  
+  .left-info .project-title {
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 8px;
+    font-size: 22px;
+    background: linear-gradient(90deg, var(--theme-color), #0a26ff, var(--theme-color));
+    background-size: 200% 100%;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+    animation: flow 4s linear infinite;
+  }
+  
+  .left-info .teacher-info {
+    margin-bottom: 18px;
+    font-size: 15px;
+    text-align: center;
+  }
+  
+  .contact-btn {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--content-bg), var(--hover-menu-bg), var(--content-bg));
+    background-size: 200% 100%;
+    color: var(--theme-color);
+    padding: 8px 12px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    transition: background-color 0.3s;
+    border: 1px solid var(--border-color);
+    position: relative;
+    animation: flow 4s linear infinite;
+    overflow: hidden;
+  }
+  
+  .contact-btn:hover {
+    background-color: var(--hover-menu-bg);
+    animation-play-state: paused;
+  }
+  
+  .contact-btn::after {
+    content: "";
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 100%;
+    height: 10px;
+    /* 波浪效果 */
+    -webkit-mask: radial-gradient(4.6px at 50% calc(100% - (2.7px + 3.8px)),
+        #fff 99%, #ffffff00 101%), radial-gradient(4.6px at 50% calc(100% + 3.8px),
+        #ffffff00 99%, #fff 101%) repeat-x;
+    -webkit-mask-size: calc(4*2.7px) 100%;
+    -webkit-mask-position: calc(50% - 2*2.7px) 0, 50% calc(100% - 2.7px);
+    background: rgba(255, 255, 255, 0.3);
+    animation: waveFlow 2s linear infinite;
+  }
+  
+  @keyframes flow {
+    0% {
+      background-position: 0% 0%;
+    }
+    100% {
+      background-position: 200% 0%;
+    }
+  }
+  
+  @keyframes waveFlow {
+    100% {
+      -webkit-mask-position: calc(50% - 6*2.7px) 0, calc(50% - 4*2.7px) calc(200% - 2.7px);
+    }
+  }
+  
+  /* 确保在暗色和亮色模式下都能正常显示 */
+  .light-mode .left-info .project-title,
+  .light-mode .contact-wave-container .wave-text {
+    background: linear-gradient(90deg, #333, #0a26ff, #333);
+    background-size: 200% 100%;
+    color: transparent;
+    background-clip: text;
+    -webkit-background-clip: text;
+  }
+  
+  .light-mode .contact-btn {
+    background: linear-gradient(90deg, rgba(255,255,255,0.6), rgba(200,200,255,0.8), rgba(255,255,255,0.6));
+    background-size: 200% 100%;
+  }
+  
+
+
+  /* 确保左侧栏可以容纳固定定位元素 */
+  .left-side {
+    position: relative;
+    padding-bottom: 220px; /* 为底部元素留出空间 */
+  }
+
+  /* 左侧信息栏 - 固定在左下角最底部 */
+  .left-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    margin-top: 0;
+    padding: 15px 0;
+    border-top: 1px solid var(--border-color);
+    font-size: 12px;
+    color: var(--inactive-color);
+    overflow: hidden;
+    z-index: 4;
+  }

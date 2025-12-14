@@ -1,0 +1,297 @@
+/* 销量分析页面样式 */
+:root {
+  --theme-bg-color: rgba(16 18 27 / 40%);
+  --border-color: rgba(113 119 144 / 25%);
+  --theme-color: #f9fafb;
+  --inactive-color: rgb(113 119 144 / 78%);
+  --popup-bg: rgb(22 25 37);
+  --overlay-bg: rgba(36, 39, 59, 0.3);
+}
+
+/* 标签内容样式 */
+.tab-content {
+  transition: opacity 0.3s ease;
+}
+
+/* 图表容器通用样式 */
+[id$="Chart"] {
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  margin-bottom: 20px;
+  padding: 15px;
+  background-color: transparent;
+  transition: transform 0.3s ease;
+}
+
+[id$="Chart"]:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* 图表标题样式 */
+.content-section-title {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #333;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5);
+  position: relative;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+.content-section-title:after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to right, #3a6df0, #83bff6);
+  border-radius: 3px;
+}
+
+/* 活动标签样式增强 */
+.main-header-link.is-active {
+  position: relative;
+}
+
+.main-header-link.is-active:after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(to right, #3a6df0, #83bff6);
+  border-radius: 3px;
+}
+
+/* 排行榜切换按钮样式 */
+.ranking-toggle {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.ranking-filters {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.toggle-buttons {
+  display: flex;
+  background-color: #f0f2f5;
+  border-radius: 30px;
+  padding: 3px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.toggle-btn {
+  background: none;
+  border: none;
+  padding: 8px 20px;
+  border-radius: 30px;
+  color: #666;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-weight: 500;
+}
+
+.toggle-btn.active {
+  background-color: #3a6df0;
+  color: white;
+  box-shadow: 0 2px 5px rgba(58, 109, 240, 0.5);
+}
+
+.ranking-filter {
+  position: relative;
+}
+
+.ranking-filter select {
+  background-color: #f0f2f5;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: #333;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 8px center;
+  background-size: 16px;
+  padding-right: 30px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  min-width: 140px;
+}
+
+/* 品牌对比选择区域 */
+.comparison-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.brand-select-container {
+  display: flex;
+  gap: 10px;
+}
+
+.brand-select-container select {
+  min-width: 200px;
+}
+
+#apply-brand-filter {
+  background-color: #3a6df0;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  padding: 8px 15px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.3s;
+}
+
+#apply-brand-filter:hover {
+  background-color: #2954c8;
+}
+
+/* 增强内容区域 */
+.content-section {
+  margin-top: 20px;
+  padding-bottom: 20px;
+}
+
+/* 排行榜容器 */
+.ranking-container,
+.distribution-container {
+  background-color: transparent;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(5px);
+}
+
+/* 调整分布容器的样式以适应数据缩放组件 */
+/* Removed .distribution-container and related styles */
+
+/* 美化dataZoom组件样式 */
+/* Removed .distribution-container .echarts-dataZoom-slider */
+
+/* 新增：详细分析容器样式 */
+.detailed-analysis-container {
+  background-color: transparent;
+  /* 保持与主题一致 */
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 25px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  backdrop-filter: blur(5px);
+}
+
+.detailed-analysis-container h4 {
+  color: #333;
+  /* 与 .content-section-title 颜色一致 */
+  font-size: 16px;
+  /* 略小于主标题 */
+  font-weight: 600;
+  margin-top: 0;
+  margin-bottom: 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #3a6df0;
+  /* 与按钮激活颜色一致 */
+  display: inline-block;
+}
+
+.detailed-analysis-container p {
+  color: #555;
+  /* 深灰色文本，易于阅读 */
+  font-size: 14px;
+  line-height: 1.6;
+  margin-bottom: 12px;
+}
+
+.detailed-analysis-container p strong {
+  color: #333;
+  /* 强调文本颜色加深 */
+}
+
+#brandAnalysisSection,
+#modelAnalysisSection {
+  margin-bottom: 20px;
+}
+
+#modelAnalysisSection {
+  margin-bottom: 0;
+  /* 最后一个分析部分无额外下边距 */
+}
+
+/* 明亮模式特定样式 */
+.light-mode [id$="Chart"] {
+  background-color: transparent;
+}
+
+.light-mode .toggle-buttons {
+  background-color: #eaecf0;
+}
+
+.light-mode .toggle-btn {
+  color: #555;
+}
+
+.light-mode .ranking-container,
+.light-mode .distribution-container {
+  /* .distribution-container style removed here */
+  background-color: transparent;
+}
+
+/* 响应式调整 */
+@media screen and (max-width: 768px) {
+  .ranking-toggle {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .ranking-filters {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .ranking-filter select {
+    width: 100%;
+  }
+
+  /* .distribution-container style removed here */
+
+  /* 调整小屏幕上dataZoom的位置 */
+  #priceRangeChart {
+    /* This ID is no longer used */
+    margin-bottom: 30px;
+  }
+}
+
+/* 添加加载状态样式 */
+.loading {
+  position: relative;
+}
+
+.loading:before {
+  content: "加载中...";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background-color: rgba(255, 255, 255, 0.8);
+  padding: 8px 16px;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}

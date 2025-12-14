@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <title>环境影响评估 - 新能源汽车数据可视化平台</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/5.0.0/normalize.min.css">
+  <link rel="stylesheet" href="../static/css/base.css">
+  <link rel="stylesheet" href="../static/css/environment.css">
+  <link rel="stylesheet" href="../static/css/left_info.css">
+  <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/2.1.3/jquery.min.js"></script>
+</head>
+
+<body>
+  <div class="video-bg">
+    <video width="320" height="240" autoplay loop muted>
+      <source src="https://assets.codepen.io/3364143/7btrrd.mp4" type="video/mp4">
+      您的浏览器不支持视频标签。
+    </video>
+  </div>
+  <div class="dark-light">
+    <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"
+      stroke-linejoin="round">
+      <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z" />
+    </svg>
+  </div>
+  <div class="app">
+    <div class="header">
+      <div class="menu-circle"></div>
+      <div class="header-menu">
+        <a class="menu-link" href="/">首页</a>
+        <a class="menu-link" href="/sales">销量分析</a>
+        <a class="menu-link" href="/vehicles">车型详情</a>
+        <a class="menu-link" href="/policies">政策研究</a>
+      </div>
+      <div class="search-bar">
+        <input type="text" placeholder="搜索车型或品牌">
+      </div>
+      <div class="header-profile">
+        <div class="notification">
+          <span class="notification-number">3</span>
+          <svg viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+            stroke-linejoin="round" class="feather feather-bell">
+            <path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0" />
+          </svg>
+        </div>
+        <svg viewBox="0 0 512 512" fill="currentColor">
+          <path
+            d="M448.773 235.551A135.893 135.893 0 00451 211c0-74.443-60.557-135-135-135-47.52 0-91.567 25.313-115.766 65.537-32.666-10.59-66.182-6.049-93.794 12.979-27.612 19.013-44.092 49.116-45.425 82.031C24.716 253.788 0 290.497 0 331c0 7.031 1.703 13.887 3.006 20.537l.015.015C12.719 400.492 56.034 436 106 436h300c57.891 0 106-47.109 106-105 0-40.942-25.053-77.798-63.227-95.449z" />
+        </svg>
+        <img class="profile-img"
+          src="https://images.unsplash.com/photo-1600353068440-6361ef3a86e8?ixid=MXwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHw%3D&ixlib=rb-1.2.1&auto=format&fit=crop&w=1000&q=80"
+          alt="">
+      </div>
+    </div>
+    <div class="wrapper">
+      <div class="left-side">
+        <div class="side-wrapper">
+          <div class="side-title">主导航</div>
+          <div class="side-menu">
+            <a href="/">
+              <svg viewBox="0 0 512 512">
+                <g xmlns="http://www.w3.org/2000/svg" fill="currentColor">
+                  <path d="M0 0h128v128H0zm0 0M192 0h128v128H192zm0 0M384 0h128v128H384zm0 0M0 192h128v128H0zm0 0"
+                    data-original="#bfc9d1" />
+                </g>
+                <path xmlns="http://www.w3.org/2000/svg" d="M192 192h128v128H192zm0 0" fill="currentColor"
+                  data-original="#82b1ff" />
+                <path xmlns="http://www.w3.org/2000/svg"
+                  d="M384 192h128v128H384zm0 0M0 384h128v128H0zm0 0M192 384h128v128H192zm0 0M384 384h128v128H384zm0 0"
+                  fill="currentColor" data-original="#bfc9d1" />
+              </svg>
+              系统首页
+            </a>
+            <a href="/sales">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M12 20V10M18 20V4M6 20v-6" />
+              </svg>
+              销量分析
+            </a>
+            <a href="/vehicles">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="14.31" y1="8" x2="20.05" y2="17.94"></line>
+                <line x1="9.69" y1="8" x2="21.17" y2="8"></line>
+                <line x1="7.38" y1="12" x2="13.12" y2="2.06"></line>
+              </svg>
+              车型详情
+            </a>
+            <a href="/policies">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="16" y1="13" x2="8" y2="13"></line>
+                <line x1="16" y1="17" x2="8" y2="17"></line>
+                <polyline points="10 9 9 9 8 9"></polyline>
+              </svg>
+              政策研究
+            </a>
+          </div>
+        </div>
+        <div class="side-wrapper">
+          <div class="side-title">数据分析</div>
+          <div class="side-menu">
+            <a href="/charging">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+              </svg>
+              充电设施分析
+            </a>
+            <a href="/value">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <line x1="12" y1="1" x2="12" y2="23"></line>
+                <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+              </svg>
+              价值评估分析
+            </a>
+            <a href="/environment" class="is-active">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                </path>
+              </svg>
+              环境影响评估
+            </a>
+            <a href="/buy">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <path d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h12v4"></path>
+                <path d="M20 12v4H6a2 2 0 0 0-2 2c0 1.1.9 2 2 2h12v-4"></path>
+              </svg>
+              购买决策分析
+            </a>
+            <a href="#" class="ai-nav-link">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                stroke-linejoin="round">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+              </svg>
+              AI智能问答
+            </a>
+          </div>
+        </div>
+        <div class="contact-wave-container">
+          <a href="http://fwdollar.cn/" target="_blank">
+            <div class="wave-box wave"></div>
+            <div class="wave-box wave"></div>
+            <div class="wave-box wave"></div>
+            <div class="wave-text">个人博客</div>
+          </a>
+        </div>
+        <div class="left-info">
+          <div class="project-title">数据可视化大作业</div>
+          <div class="teacher-info">指导老师 耿艳兵老师</div>
+        </div>
+      </div>
+      <div class="main-container">
+        <div class="content-wrapper">
+          <div class="environment-header">
+            <h1>新能源汽车环境影响评估</h1>
+            <p class="environment-description">全面分析新能源汽车对环境的积极影响，包括碳排放减少、资源节约以及电池回收利用等方面的数据可视化分析。</p>
+          </div>
+
+          <!-- 碳减排贡献分析 -->
+          <div class="content-section">
+            <div class="content-section-title main-section-title" id="carbon-reduction">碳减排贡献分析</div>
+            <div class="env-card-container">
+              <div class="env-card">
+                <div class="env-card-header">
+                  <div class="env-card-icon carbon-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                    </svg>
+                  </div>
+                  <div class="env-card-title">累计碳减排量</div>
+                </div>
+                <div class="env-card-content">
+                  <div class="env-stat">
+                    <div class="env-stat-value">2,783</div>
+                    <div class="env-stat-unit">万吨</div>
+                  </div>
+                  <div class="env-stat-desc">相当于种植<span class="highlight">14.2亿棵</span>树木</div>
+                </div>
+              </div>
+              <div class="env-card">
+                <div class="env-card-header">
+                  <div class="env-card-icon oil-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M8 3h8l4 8-4 8H8l-4-8z"></path>
+                    </svg>
+                  </div>
+                  <div class="env-card-title">节约燃油</div>
+                </div>
+                <div class="env-card-content">
+                  <div class="env-stat">
+                    <div class="env-stat-value">显著</div>
+                    <div class="env-stat-unit">贡献</div>
+                  </div>
+                  <div class="env-stat-desc">有效助力减少原油进口依赖</div>
+                </div>
+              </div>
+              <div class="env-card">
+                <div class="env-card-header">
+                  <div class="env-card-icon energy-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"
+                      stroke-linejoin="round">
+                      <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
+                    </svg>
+                  </div>
+                  <div class="env-card-title">清洁能源消耗</div>
+                </div>
+                <div class="env-card-content">
+                  <div class="env-stat">
+                    <div class="env-stat-value">320</div>
+                    <div class="env-stat-unit">亿度</div>
+                  </div>
+                  <div class="env-stat-desc">清洁能源占比<span class="highlight">62.5%</span></div>
+                </div>
+              </div>
+            </div>
+            <div class="chart-container">
+              <div id="carbonReductionChart" class="chart"></div>
+              <div class="chart-analysis">
+                <h3>碳减排趋势分析</h3>
+                <p>
+                  自2015年以来，随着新能源汽车保有量的稳步增长，碳减排量呈现加速增长趋势。2023年单年减排量达到725万吨，同比增长32.6%。预计到2025年，新能源汽车碳减排贡献将占交通领域碳减排总量的35%以上。
+                </p>
+                <div class="data-source">数据来源：中国汽车工业协会、生态环境部</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 能源结构转型分析 -->
+          <div class="content-section">
+            <div class="content-section-title main-section-title" id="energy-transition">能源结构转型分析</div>
+            <div class="energy-grid-container">
+              <div class="energy-chart-container">
+                <div id="energyTransitionChart" class="chart"></div>
+              </div>
+              <div class="energy-analysis">
+                <h3>新能源汽车电力消费结构</h3>
+                <div class="energy-stats">
+                  <div class="energy-stat-item">
+                    <div class="energy-stat-icon renewable"></div>
+                    <div class="energy-stat-info">
+                      <div class="energy-stat-label">可再生能源占比</div>
+                      <div class="energy-stat-value">42.7%</div>
+                    </div>
+                  </div>
+                  <div class="energy-stat-item">
+                    <div class="energy-stat-icon nuclear"></div>
+                    <div class="energy-stat-info">
+                      <div class="energy-stat-label">核电占比</div>
+                      <div class="energy-stat-value">19.8%</div>
+                    </div>
+                  </div>
+                  <div class="energy-stat-item">
+                    <div class="energy-stat-icon coal"></div>
+                    <div class="energy-stat-info">
+                      <div class="energy-stat-label">火电占比</div>
+                      <div class="energy-stat-value">37.5%</div>
+                    </div>
+                  </div>
+                </div>
+                <p class="energy-analysis-text">
+                  新能源汽车电力消费中的清洁能源占比持续提升，2023年达到62.5%，高于全国电网平均水平。西部地区的新能源汽车清洁能源消费占比最高，达到78.3%，东部沿海地区为58.6%，中部地区为61.2%。
+                </p>
+                <p class="energy-analysis-text">随着"风光储充"一体化项目的推广，预计到2025年，新能源汽车用电中的可再生能源比例将提升至55%以上，进一步增强新能源汽车的环境效益。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="overlay-app"></div>
+  </div>
+  <script src="../static/js/script.js"></script>
+  <script src="../static/js/environment.js"></script>
+  <script src="../static/js/ai.js"></script>
+  <link rel="stylesheet" href="../static/css/ai.css">
+</body>
+
+</html>

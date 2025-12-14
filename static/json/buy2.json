@@ -1,0 +1,22 @@
+[
+    {
+      "stage": "了解新能源车",
+      "percentage": 100
+    },
+    {
+      "stage": "考虑品牌和车型",
+      "percentage": 70
+    },
+    {
+      "stage": "试驾体验",
+      "percentage": 50
+    },
+    {
+      "stage": "比较价格和政策",
+      "percentage": 35
+    },
+    {
+      "stage": "最终购买",
+      "percentage": 20
+    }
+  ]
